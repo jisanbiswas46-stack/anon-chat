@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>চ্যাট</title>
+<title>mukhosh</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M5 17C14 10 24 8 32 8s18 2 27 9c0 20-7 34-27 39C12 51 5 37 5 17z' fill='%238b5cf6'/></svg>">
 <style>
-:root{--bg:#0f0b1e;--card:#1a1433;--text:#f1eeff;--them:#2a2250;--muted:#9a93c4;--acc:linear-gradient(135deg,#8b5cf6,#ec4899)}
-[data-theme=fun]{--bg:#fff7e6;--card:#fff;--text:#2b2140;--them:#ffe3a3;--muted:#8a7a9b;--acc:linear-gradient(135deg,#ff6b6b,#feca57)}
-[data-theme=clean]{--bg:#f6f7fb;--card:#fff;--text:#1a1d29;--them:#e8eaf2;--muted:#6b7280;--acc:linear-gradient(135deg,#2563eb,#38bdf8)}
+:root{--bg:#0f0b1e;--card:#1a1433;--text:#f1eeff;--them:#2a2250;--muted:#9a93c4;--c1:#8b5cf6;--c2:#ec4899;--acc:linear-gradient(135deg,var(--c1),var(--c2))}
+[data-theme=fun]{--bg:#fff7e6;--card:#fff;--text:#2b2140;--them:#ffe3a3;--muted:#8a7a9b;--c1:#ff6b6b;--c2:#feca57}
+[data-theme=clean]{--bg:#f6f7fb;--card:#fff;--text:#1a1d29;--them:#e8eaf2;--muted:#6b7280;--c1:#2563eb;--c2:#38bdf8}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text)}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.hole{fill:var(--bg)}
 .screen{height:100dvh;display:flex;flex-direction:column}
-#welcome{align-items:center;justify-content:center;text-align:center;padding:20px;gap:14px;overflow-y:auto}
-.logo{font-size:64px;animation:fl 3s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-10px)}}
-h1{margin:0;font-size:32px}
+#welcome{align-items:center;justify-content:flex-start;text-align:center;padding:24px 20px;gap:12px;overflow-y:auto}
+.logo{width:84px;height:84px;animation:fl 3s ease-in-out infinite}
+.lg{width:26px;height:26px;vertical-align:-6px;margin-right:6px}
+@keyframes fl{50%{transform:translateY(-8px)}}
+h1{margin:0;font-size:34px;letter-spacing:1px}
 .tag{margin:0;color:var(--muted)}
 .themes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .chip{border:1px solid var(--muted);background:var(--card);color:var(--text);border-radius:20px;padding:8px 14px;font-size:14px}
+.row{display:flex;gap:10px;width:100%;max-width:360px}
+.field{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);text-align:left;width:100%;max-width:360px}
+input[type=text],select{padding:11px 14px;border-radius:14px;border:1px solid var(--them);background:var(--card);color:var(--text);font-size:16px;width:100%}
 .rules{max-width:360px;text-align:left;font-size:13px;color:var(--muted);background:var(--card);padding:12px 16px;border-radius:14px;line-height:1.7}
-.agree{font-size:14px;max-width:360px}
+.agree{font-size:14px;max-width:360px;text-align:left}
 .big{background:var(--acc);color:#fff;border:0;border-radius:28px;padding:14px 32px;font-size:18px}
 #ban{color:#ef4444;margin:0}
 header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--card)}
@@ -36,7 +42,7 @@ header{padding:12px 16px;display:flex;justify-content:space-between;align-items:
 .sys{align-self:center;font-size:13px;color:var(--muted)}
 #typing{height:18px;padding:0 16px;font-size:12px;color:var(--muted)}
 form{display:flex;gap:8px;padding:10px 12px;background:var(--card)}
-input[type=text]{flex:1;padding:11px 14px;border-radius:22px;border:1px solid var(--them);background:var(--bg);color:var(--text);font-size:16px}
+#input{flex:1;border-radius:22px}
 form button{border:0;border-radius:22px;padding:0 16px;font-size:15px;background:var(--acc);color:#fff}
 .bar{display:flex;gap:8px;padding:8px 12px 0;background:var(--card)}
 .alt{flex:1;height:36px;border:0;border-radius:18px;background:var(--them);color:var(--text);font-size:14px}
@@ -45,46 +51,77 @@ button:disabled,input:disabled{opacity:.5}
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient>
+<symbol id="mask" viewBox="0 0 64 64">
+<path d="M5 17C14 10 24 8 32 8s18 2 27 9c0 20-7 34-27 39C12 51 5 37 5 17z" fill="url(#mg)"/>
+<path d="M32 12l3 5-3 4-3-4z" fill="#fff" opacity=".5"/>
+<path class="hole" d="M13 27q8-8 17 0q-7 8-17 0zM34 27q9-8 17 0q-9 8-17 0z"/>
+<path d="M24 44q8 6 16 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".85"/>
+</symbol></defs></svg>
+
 <section id="welcome" class="screen">
-  <div class="logo">💬</div>
+  <svg class="logo" viewBox="0 0 64 64"><use href="#mask"/></svg>
   <h1 class="site-name"></h1>
-  <p class="tag">পরিচয় না দিয়ে, অচেনা কারো সাথে মন খুলে কথা বলুন</p>
+  <p class="tag">Chat with a stranger. No sign-up, no real names.</p>
   <div class="themes">
-    <button class="chip" data-t="dark">🌙 গাঢ়</button>
-    <button class="chip" data-t="fun">🎨 রঙিন</button>
-    <button class="chip" data-t="clean">☀️ সাদামাটা</button>
+    <button class="chip" data-t="dark">🌙 Dark</button>
+    <button class="chip" data-t="fun">🎨 Fun</button>
+    <button class="chip" data-t="clean">☀️ Clean</button>
+  </div>
+  <label class="field">Nickname
+    <input type="text" id="nick" maxlength="20" placeholder="Pick any name you like" autocomplete="off">
+  </label>
+  <div class="row">
+    <label class="field">I am
+      <select id="gender">
+        <option value="" selected disabled>Select…</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+    </label>
+    <label class="field">Looking for
+      <select id="want">
+        <option value="any">Anyone</option>
+        <option value="female">Girls</option>
+        <option value="male">Boys</option>
+      </select>
+    </label>
   </div>
   <div class="rules">
-    • হয়রানি, হুমকি বা অশ্লীল কথা বলা যাবে না<br>
-    • কেউ রিপোর্ট করলে শুধু ওই চ্যাটের শেষ কয়েকটা মেসেজ আমাদের কাছে জমা হয়, অন্য কোনো মেসেজ সেভ হয় না<br>
-    • ৩ বার রিপোর্ট হলে ১ ঘণ্টা ব্যান
+    • No harassment, threats or explicit content<br>
+    • If someone reports a chat, the last few messages of that chat are saved for review. No other messages are stored<br>
+    • 3 reports = 1-hour ban<br>
+    • Gender is self-declared and can't be verified
   </div>
-  <label class="agree"><input type="checkbox" id="agree"> আমার বয়স ১৮ বা তার বেশি এবং আমি নিয়মগুলো মানছি</label>
-  <button id="start" class="big" disabled>চ্যাট শুরু করুন ✨</button>
+  <label class="agree"><input type="checkbox" id="agree"> I am 18 or older and I agree to the rules</label>
+  <button id="start" class="big" disabled>Start chatting ✨</button>
   <p id="ban"></p>
 </section>
 
 <section id="chatScreen" class="screen" hidden>
-  <header><b class="site-name"></b><span id="online"></span></header>
+  <header><span><svg class="lg" viewBox="0 0 64 64"><use href="#mask"/></svg><b class="site-name"></b></span><span id="online"></span></header>
   <div id="status"></div>
   <div id="chat"></div>
   <div id="typing"></div>
   <div class="bar">
-    <button class="alt" id="next">পরের জন ⏭</button>
-    <button class="alt" id="report">রিপোর্ট ⚠️</button>
+    <button class="alt" id="next">Next ⏭</button>
+    <button class="alt" id="report">Report ⚠️</button>
   </div>
   <form id="form">
-    <input type="text" id="input" placeholder="মেসেজ লিখুন…" autocomplete="off" maxlength="500" disabled>
-    <button id="send" disabled>পাঠান</button>
+    <input type="text" id="input" placeholder="Type a message…" autocomplete="off" maxlength="500" disabled>
+    <button id="send" disabled>Send</button>
   </form>
 </section>
 
 <script src="/socket.io/socket.io.js"></script>
 <script>
-const SITE_NAME = "অচেনা চ্যাট"; // সাইটের নাম শুধু এখানে বদলান
+const SITE_NAME = "mukhosh"; // change the site name here
 document.title = SITE_NAME;
 document.querySelectorAll(".site-name").forEach((e) => (e.textContent = SITE_NAME));
 const $ = (id) => document.getElementById(id);
+const G = { male: "Male", female: "Female", other: "Other" };
 
 function theme(t) {
   document.documentElement.dataset.theme = t;
@@ -95,7 +132,7 @@ document.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => theme(b.
 
 const socket = io();
 const chat = $("chat"), input = $("input"), send = $("send"), statusEl = $("status"), typingEl = $("typing");
-let typingTimer, lastTyping = 0, ac;
+let typingTimer, lastTyping = 0, ac, banned = false;
 
 function beep() {
   try {
@@ -115,39 +152,41 @@ function add(text, cls) {
   chat.scrollTop = chat.scrollHeight;
 }
 function setActive(on) { input.disabled = send.disabled = !on; if (on) input.focus(); }
+function check() { $("start").disabled = banned || !($("agree").checked && $("gender").value); }
+["agree", "gender"].forEach((id) => $(id).addEventListener("change", check));
 
-$("agree").onchange = () => ($("start").disabled = !$("agree").checked);
 $("start").onclick = () => {
   $("welcome").hidden = true;
   $("chatScreen").hidden = false;
-  socket.emit("start");
+  socket.emit("start", { name: $("nick").value, gender: $("gender").value, want: $("want").value });
 };
 
 socket.on("waiting", () => {
   chat.innerHTML = ""; setActive(false);
-  statusEl.innerHTML = '<span class="spin"></span>কাউকে খোঁজা হচ্ছে…';
+  statusEl.innerHTML = '<span class="spin"></span>Looking for someone…';
 });
-socket.on("matched", (name) => {
+socket.on("matched", (p) => {
   chat.innerHTML = ""; setActive(true);
-  statusEl.textContent = name + " এর সাথে যুক্ত হয়েছেন। হ্যালো বলুন! 👋";
+  statusEl.textContent = "Connected with " + p.name + " (" + G[p.gender] + "). Say hi! 👋";
 });
 socket.on("partner_left", () => {
-  add("অপর পক্ষ চলে গেছে", "sys");
-  statusEl.textContent = "চ্যাট শেষ। 'পরের জন' চাপুন";
+  add("Your partner left", "sys");
+  statusEl.textContent = "Chat ended. Tap Next to find someone new";
   setActive(false); typingEl.textContent = "";
 });
 socket.on("message", (t) => { add(t, "them"); typingEl.textContent = ""; beep(); });
 socket.on("typing", () => {
-  typingEl.textContent = "লিখছে…";
+  typingEl.textContent = "typing…";
   clearTimeout(typingTimer);
   typingTimer = setTimeout(() => (typingEl.textContent = ""), 1500);
 });
-socket.on("online", (n) => ($("online").textContent = n + " জন অনলাইন"));
+socket.on("online", (n) => ($("online").textContent = n + " online"));
 socket.on("banned", (m) => {
+  banned = true;
   $("chatScreen").hidden = true;
   $("welcome").hidden = false;
-  $("start").disabled = true;
-  $("ban").textContent = "আপনাকে ব্যান করা হয়েছে। আরও প্রায় " + m + " মিনিট পর চেষ্টা করুন।";
+  check();
+  $("ban").textContent = "You have been banned. Please try again in about " + m + " minutes.";
 });
 
 $("form").addEventListener("submit", (e) => {
@@ -163,7 +202,7 @@ input.addEventListener("input", () => {
   if (n - lastTyping > 800) { socket.emit("typing"); lastTyping = n; }
 });
 $("next").onclick = () => socket.emit("next");
-$("report").onclick = () => { if (confirm("এই ব্যবহারকারীকে রিপোর্ট করবেন?")) socket.emit("report"); };
+$("report").onclick = () => { if (confirm("Report this user?")) socket.emit("report"); };
 </script>
 </body>
 </html>
